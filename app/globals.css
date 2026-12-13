@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+/* ============================================================
+   POWAMEKKA — CHANTIER
+   Direction artistique reprise du site principal (realpowamekka) :
+   papier ivoire, encre charbon, accent bronze, Cormorant Garamond
+   en display et DM Mono pour tout ce qui est signalétique.
+   Aucune autre teinte n'est autorisée dans ce projet.
+   ============================================================ */
+
+/* ---------- Tokens bruts ---------- */
+:root {
+  /* Palette — valeurs imposées, ne pas dériver */
+  --ivory: #f5f2ec;
+  --stone: #e8e3d9;
+  --sand: #d4c9b0;
+  --charcoal: #1c1c1a;
+  --charcoal-light: #2e2e2c;
+  --bronze: #8b7355;
+  --bronze-muted: #a68b5b;
+
+  /* ---- Rôles ----
+     La présentation alterne scènes claires et scènes sombres. Les
+     composants ne nomment jamais une teinte : ils nomment un rôle, et le
+     ton de la scène le résout. C'est ce qui permet au même
+     `<Kicker>` ou `<DemoFrame>` de fonctionner sur ivoire comme sur
+     charbon, sans variante ni classe conditionnelle. */
+  --paper: var(--ivory);
+  --surface: var(--stone);
+  --ink: var(--charcoal);
+  --ink-soft: rgba(28, 28, 26, 0.72);
+  /* 0.48 donnait 2,94:1 sur pierre — très en dessous du seuil AA, alors
+     que ces libellés portent des références de pièces et des dates. */
+  --ink-dim: rgba(28, 28, 26, 0.68);
+  --line: rgba(28, 28, 26, 0.12);
+  --line-strong: rgba(28, 28, 26, 0.24);
+  --accent: var(--bronze);
+}
+
+/* ---------- Base ----------
+   TOUT ce qui suit est en `@layer base`. Sans cette couche, les règles
+   seraient « sans couche », et en CSS une déclaration sans couche bat
+   n'importe quelle déclaration en couche, quelle que soit sa
+   spécificité. Un simple `a { color: inherit }` battait donc toutes les
+   utilitaires `text-*` de Tailwind, qui vivent dans `@layer utilities` :
+   le bouton d'appel à l'action s'affichait ivoire sur ivoire. */
+@layer base {
+
+/* Scènes sombres : on ne redéfinit que les rôles. */
+[data-tone="dark"] {
+  --paper: var(--charcoal);
+  --surface: var(--charcoal-light);
+  --ink: var(--ivory);
+  --ink-soft: rgba(245, 242, 236, 0.74);
+  --ink-dim: rgba(245, 242, 236, 0.66);
+  --line: rgba(245, 242, 236, 0.14);
+  --line-strong: rgba(245, 242, 236, 0.28);
+  --accent: var(--bronze-muted);
+
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* Scènes sur papier teinté. */
+[data-tone="stone"] {
+  --paper: var(--stone);
+  --surface: var(--ivory);
+
+  background-color: var(--paper);
+}
+
+}
+
+/* Suite des tokens communs — ils ne dépendent pas du ton. */
+:root {
+  /* Tailles de titrage. Référencées par `@theme`, donc surchargeables
+     plus bas selon la hauteur d'écran. */
+  --size-title: clamp(1.4rem, 2.3vw, 1.9rem);
+  --size-display: clamp(2rem, 4vw, 3.4rem);
+  --size-hero: clamp(2.7rem, 5.6vw, 5rem);
+  --size-colossal: clamp(4rem, 10vw, 9.5rem);
+
+  /* Mise en page */
+  --maxw: 1280px;
+  --pad: clamp(24px, 5vw, 80px);
+  --stage: 100svh;
+
+  /* Courbes — une seule famille, pour que tout le site respire pareil */
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Durées */
+  --dur-fast: 0.3s;
+  --dur-base: 0.6s;
+  --dur-slow: 1.1s;
+  --dur-cine: 1.6s;
+}
+
+/* ---------- Écrans courts ----------
+   L'échelle de titrage est calée sur la largeur. Sur un portable de
+   13 pouces (environ 750 px de haut), un titre de 80 px sur quatre
+   lignes faisait déborder les plans épinglés : le surtitre passait sous
+   la barre d'actes et la signature était coupée en bas.
+
+   Une présentation jouée sur portable doit composer plus petit. La règle
+   vaut pour toutes les scènes épinglées à la fois, plutôt que de
+   raccourcir les textes un par un. */
+@media (max-height: 820px) {
+  :root {
+    --size-hero: clamp(2.4rem, 5vw, 4.3rem);
+    --size-display: clamp(1.8rem, 3.6vw, 3rem);
+    --size-title: clamp(1.25rem, 2vw, 1.65rem);
+    --size-colossal: clamp(3.2rem, 8.5vw, 7.5rem);
+  }
+}
+
+/* ---------- Pont vers Tailwind v4 ---------- */
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-stone: var(--stone);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --color-bronze: var(--bronze);
+  --color-bronze-muted: var(--bronze-muted);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-dim: var(--ink-dim);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+
+  /* Trois voix — voir l'en-tête de app/layout.tsx. */
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, "SF Mono", monospace;
+
+  /* Échelle display.
+     L'interlettrage se resserre à mesure que le corps grandit : une
+     grande taille conserve l'espacement optique prévu pour le texte
+     courant, ce qui fait « flotter » les titres. C'est, avec la graisse
+     Light, l'autre marqueur du titrage par défaut. */
+  /* Le corps tourne à 17 px : on aligne `text-base` dessus, sinon un
+     paragraphe en `text-base` serait plus petit que le texte courant. */
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.55;
+
+  --text-kicker: 0.7rem;
+  --text-kicker--line-height: 1.4;
+  --text-kicker--letter-spacing: 0.15em;
+  --text-title: var(--size-title);
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.012em;
+  --text-display: var(--size-display);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.021em;
+  --text-hero: var(--size-hero);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.028em;
+  --text-colossal: var(--size-colossal);
+  --text-colossal--line-height: 0.92;
+  --text-colossal--letter-spacing: -0.035em;
+
+  --container-stage: var(--maxw);
+
+  --ease-cine: var(--ease-cine);
+  --ease-out: var(--ease-out);
+  --ease-inout: var(--ease-inout);
+}
+
+@layer base {
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Le scroll fluide est géré par Lenis (components/providers/SmoothScroll).
+     `scroll-behavior` natif entrerait en conflit avec lui. */
+  scroll-behavior: auto;
+  background-color: var(--ivory);
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--ink);
+
+  /* Le corps est en grotesque, pas en serif Light : le contenu est
+     documentaire, et une serif fine à 17 px se lit comme un ornement. */
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.003em;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* La serif ne sert qu'à la voix éditoriale. Sa graisse de référence est
+   400, jamais 300 : un titre très grand en Light est le marqueur le plus
+   immédiat d'une typographie posée par défaut. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--bronze);
+  color: var(--ivory);
+}
+
+/* Le focus doit rester visible : présentation jouée au clavier en rendez-vous. */
+:focus-visible {
+  outline: 1px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+/* ---------- Atmosphère ----------
+   Une seule nappe de lumière fixe, très douce, qui empêche l'ivoire
+   de paraître plat sur grand écran. Pas de dégradé coloré. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.8;
+  background:
+    radial-gradient(
+      120% 80% at 84% -10%,
+      rgba(255, 255, 255, 0.7),
+      transparent 55%
+    ),
+    linear-gradient(
+      123deg,
+      transparent 46%,
+      rgba(212, 201, 176, 0.35) 60%,
+      transparent 82%
+    );
+}
+
+}
+
+/* ---------- Utilitaires de composition ---------- */
+@utility wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+/* Texte masqué puis révélé ligne par ligne : la ligne est clippée par
+   un parent en overflow hidden, l'enfant est translaté. */
+@utility line-clip {
+  display: block;
+  overflow: hidden;
+}
+
+/* ---------- Accessibilité motion ----------
+   Si l'utilisateur refuse le mouvement, on neutralise tout : les scènes
+   restent lisibles en pleine opacité, sans scrub ni pin. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Les scènes scrubbées réservent plusieurs écrans de scroll pour leur
+     timeline. Sans animation, cette hauteur ne serait que du vide :
+     on la replie à un écran. */
+  [data-scene][data-kind="cinematic"] {
+    min-height: 100svh !important;
+  }
+}
+
+/* ============================================================
+   DOCUMENTS — échelle typographique de la feuille.
+
+   Un document A4 ne se compose pas au corps du web. Le récit tourne à
+   17 px parce qu'on le lit à distance d'écran en défilant ; un document
+   se lit à distance de lecture, et la synthèse exécutive doit tenir en
+   deux pages. L'échelle documentaire est donc indépendante.
+   ============================================================ */
+.doc,
+.doc-index {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.doc .text-base,
+.doc-index .text-base {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.doc .text-lg {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Le titre d'un document n'a pas à peser autant que celui d'une scène. */
+.doc h1 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+}
+
+.doc h2 {
+  font-size: 1.12rem;
+  line-height: 1.25;
+}
+
+/* ============================================================
+   IMPRESSION — documents destinés au prospect.
+
+   Ces pages sont consultées par lien ET imprimées en PDF. La feuille
+   A4 est le format de référence : c'est elle qui est transmise au
+   dirigeant, annotée pendant un rendez-vous, et archivée.
+   ============================================================ */
+@page {
+  size: A4;
+  margin: 16mm 15mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+  }
+
+  /* La nappe de lumière du récit n'a aucun sens sur papier, et
+     saturerait une imprimante de bureau. */
+  body::before {
+    display: none;
+  }
+
+  .doc {
+    max-width: none;
+    color: var(--charcoal);
+  }
+
+  /* Les blocs courts — un module, une phase, un critère — ne se coupent
+     pas. Les sections racines, elles, peuvent dépasser la feuille : leur
+     interdire la coupure les ferait démarrer en haut d'une page pour se
+     couper malgré tout, en perdant le bas de la précédente. */
+  .doc-section {
+    break-inside: avoid;
+  }
+
+  .doc-section-root > div:first-child,
+  .doc-section-root h2,
+  .doc-section h3 {
+    break-after: avoid;
+  }
+
+  /* Saut de page explicite, posé par les documents longs. */
+  .doc-break {
+    break-before: page;
+  }
+
+  /* Les filets d'accent portent la signalétique : ils doivent sortir. */
+  .doc [class*="accent"] {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
