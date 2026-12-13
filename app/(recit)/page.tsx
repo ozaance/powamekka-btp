@@ -1,4 +1,5 @@
 import { ACTS, activeScenes, sceneTones } from "@/lib/scenes";
+import { FeatureExplorer } from "@/components/ui/FeatureExplorer";
 import { ActBar } from "@/components/ui/ActBar";
 
 /**
@@ -15,7 +16,7 @@ export default function Page() {
       <main>
         {activeScenes.map((scene) => {
           const Scene = scene.component;
-          return <Scene key={scene.id} meta={scene} />;
+          return <div key={scene.id} className="contents"><Scene meta={scene} />{scene.id === "ouverture" ? <FeatureExplorer /> : null}</div>;
         })}
       </main>
     </>
