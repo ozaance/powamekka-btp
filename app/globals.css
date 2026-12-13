@@ -388,3 +388,27 @@ body::before {
     text-decoration: none;
   }
 }
+
+/* Apple × POWAMEKKA — presentation only. Document print styles untouched. */
+[data-scene], #possibilites { scroll-margin-top: 85px; }
+.apple-hero { background: var(--ivory); }
+.apple-button { display: inline-flex; align-items:center; justify-content:center; gap: .55rem; min-height:44px; padding: .65rem 1.2rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .9rem; font-weight:500; color:var(--ink); transition: background-color .2s, color .2s; }
+.apple-button:hover { background:var(--surface); }
+.apple-button-solid { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+.apple-button-solid:hover { background:var(--charcoal-light); color:var(--ivory); }
+.apple-device { padding: 5px; background:var(--charcoal); border-radius: clamp(18px,3vw,34px); border:1px solid var(--line-strong); box-shadow:0 25px 70px rgba(28,28,26,.17); }
+.apple-screen { display:grid; gap: 1rem; padding:clamp(14px,3vw,30px); background:var(--ivory); border-radius:clamp(13px,2.5vw,27px); color:var(--charcoal); }
+.apple-stat { background:var(--stone); border-radius:15px; padding:clamp(10px,2vw,20px); }
+.apple-preview-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; border:1px solid var(--line); padding:12px 16px; border-radius:14px; }
+.apple-feature { position:relative; display:flex; flex-direction:column; gap:12px; min-height:240px; padding:24px 24px 56px; background:var(--ivory); border:1px solid var(--line); border-radius:24px; transition:transform .25s, border-color .25s; }
+.apple-feature:hover { transform:translateY(-3px); border-color:var(--bronze); }
+.apple-scope { align-self:flex-start; border:1px solid var(--bronze); color:var(--charcoal); border-radius:5px; padding:3px 7px; font-family:var(--font-mono); font-size:.65rem; }
+.apple-scope-extension { border-style:dashed; border-color:var(--line-strong); }
+.apple-plus { position:absolute; bottom:18px; right:20px; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--charcoal); color:var(--ivory); font-size:24px; }
+@media (max-width:1023px), (max-height:640px) {
+  [data-scene][data-kind="cinematic"] { min-height:0 !important; }
+  [data-scene][data-kind="cinematic"] > div:first-child:not(.wrap) { height:auto; min-height:0; overflow:visible; padding-block: 100px 48px; }
+  #ouverture > div:first-child { padding-block: 110px 48px; }
+  #pilote > div:first-child { padding:0; }
+}
+@media (prefers-reduced-motion: reduce) { .apple-feature:hover { transform:none; } }

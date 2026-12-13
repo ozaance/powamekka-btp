@@ -35,12 +35,12 @@ export function DemoScene({
   // centrerait son contenu et s'ouvrirait sur un demi-écran de vide.
   // La hauteur supplémentaire sert de respiration APRÈS la démo.
   return (
-    <SceneShell meta={meta} className="flex items-start py-28 sm:py-32">
-      <div className="wrap w-full space-y-12">
+    <SceneShell meta={{ ...meta, viewports: 1 }} className="flex items-start py-16 sm:py-24">
+      <div className="wrap w-full space-y-8">
         {/* 1.3fr et non 1.1fr : à 1.1 la colonne faisait 581 px, et des
             titres comme « Moins de messages à traiter. » y cassaient en
             laissant un mot seul sur sa ligne. */}
-        <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-end lg:gap-14">
+        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-12">
           <div className="space-y-6">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <Kicker>{kicker}</Kicker>

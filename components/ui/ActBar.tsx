@@ -31,6 +31,7 @@ export function ActBar({
   const [activeAct, setActiveAct] = useState<number>(acts[0]?.act ?? 1);
   const [tone, setTone] = useState<SceneTone>(scenes[0]?.tone ?? "ivory");
   const [condensed, setCondensed] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const sections = scenes
@@ -98,7 +99,7 @@ export function ActBar({
         <Wordmark className="hidden text-[0.95rem] sm:inline" />
       </a>
 
-      <nav aria-label="Actes" className="hidden md:block">
+      <nav aria-label="Actes" className="hidden xl:block">
         <ul className="flex items-center gap-7">
           {acts.map((a) => {
             const current = a.act === activeAct;
@@ -134,10 +135,12 @@ export function ActBar({
         </ul>
       </nav>
 
+      <div className="flex items-center gap-2">
+      <button type="button" className="apple-button xl:hidden" aria-expanded={menuOpen} aria-controls="mobile-explorer" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? "Fermer" : "Explorer"}</button>
       <a
         href="#pilote"
         className={cn(
-          "shrink-0 border border-ink px-4 py-2.5 sm:px-5",
+          "shrink-0 rounded-full border border-ink px-4 py-2.5 sm:px-5",
           "font-mono text-kicker uppercase tracking-[0.12em]",
           "transition-colors duration-300 ease-[var(--ease-cine)]",
           "hover:bg-ink hover:text-paper",
@@ -147,6 +150,12 @@ export function ActBar({
         <span className="sm:hidden">Pilote</span>
       </a>
 
+      </div>
+      {menuOpen ? <nav id="mobile-explorer" aria-label="Explorer la présentation" className="absolute inset-x-0 top-full max-h-[75svh] overflow-y-auto border-b border-line bg-paper px-6 py-5 shadow-lg xl:hidden" data-lenis-prevent>
+        <a className="block py-3 font-medium" href="#possibilites" onClick={() => setMenuOpen(false)}>Toutes les fonctionnalités →</a>
+        {acts.map(a => <a key={a.act} className="block border-t border-line py-3" href={`#${a.anchor}`} onClick={() => setMenuOpen(false)}>{a.roman} · {a.label}</a>)}
+        <a className="block border-t border-line py-3" href="/documents/synthese">Synthèse exécutive →</a>
+      </nav> : null}
       <span className="sr-only">
         Contact direct : <a href={CONTACT.mailto}>{CONTACT.email}</a>
       </span>

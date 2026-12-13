@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useMotionValue, type MotionValue } from "motion/react";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 type SceneProgressOptions = {
@@ -42,13 +43,14 @@ export function useSceneProgress(options: SceneProgressOptions = {}): {
 
   const ref = useRef<HTMLElement>(null);
   const reduced = usePrefersReducedMotion();
+  const compact = useMediaQuery("(max-width: 1023px), (max-height: 640px)");
   const progress = useMotionValue(0);
 
   useGSAP(
     () => {
       if (!ref.current) return;
 
-      if (reduced) {
+      if (reduced || compact) {
         progress.set(0);
         return;
       }
@@ -71,7 +73,7 @@ export function useSceneProgress(options: SceneProgressOptions = {}): {
 
       return () => trigger.kill();
     },
-    { scope: ref, dependencies: [reduced, pin, start, end] },
+    { scope: ref, dependencies: [reduced, compact, pin, start, end] },
   );
 
   return { ref, progress };

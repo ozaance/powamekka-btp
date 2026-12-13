@@ -1,84 +1,57 @@
-"use client";
-
-import { motion, useTransform } from "motion/react";
-import { useSceneProgress } from "@/components/motion/useSceneProgress";
-import { SceneShell, Stage } from "@/components/ui/SceneShell";
-import { ArchStructure } from "@/components/art/ArchStructure";
+import { SceneShell } from "@/components/ui/SceneShell";
 import { Kicker, Meta } from "@/components/ui/primitives";
+import { cockpitDemo } from "@/lib/fixtures";
 import type { SceneProps } from "@/types/scene";
 
-/**
- * SCÈNE 01 — OUVERTURE
- *
- * État de départ complet : titre, sous-titre, marque, navigation et
- * structure sont tous visibles avant le moindre défilement. Le scroll
- * n'ajoute aucune information — il sépare les niveaux de la structure et
- * fait apparaître les liens, ce qui prépare la thèse sans la dire.
- */
 export function Scene01Ouverture({ meta }: SceneProps) {
-  const { ref, progress } = useSceneProgress({ pin: true });
-
-  // Le texte se retire très légèrement pendant que la structure s'ouvre :
-  // le regard passe de la promesse à l'objet, sans rien perdre.
-  const textX = useTransform(progress, [0, 1], [0, -18]);
-  const artScale = useTransform(progress, [0, 1], [1, 1.06]);
-
+  const d = cockpitDemo;
   return (
-    <SceneShell meta={meta} ref={ref}>
-      <Stage>
-        <div className="wrap grid w-full items-center gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
-          <motion.div style={{ x: textX }} className="space-y-7">
-            {/* La marque n'est pas reprise ici : la barre d'actes la porte
-                en permanence, trois centimètres au-dessus. Deux fois le
-                même bloc de marque, c'est une faute, pas une signature. */}
-            <Kicker>Powamekka / Présentation privée</Kicker>
-
-            <h1 className="font-display text-hero text-balance text-ink">
-              Vos chantiers avancent.
-              <br />
-              Vos intérêts restent protégés.
-            </h1>
-
-            <p className="max-w-xl text-title leading-snug text-ink-soft">
-              Un assistant intelligent conçu pour anticiper les risques,
-              simplifier vos opérations et préserver la maîtrise de vos
-              marchés.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-              <a
-                href="#quotidien"
-                className="group inline-flex items-center gap-3 border-b border-accent pt-3 pb-3 font-mono text-kicker uppercase tracking-[0.15em] text-accent"
-              >
-                Découvrir la solution
-                <span
-                  aria-hidden
-                  className="transition-transform duration-500 ease-[var(--ease-cine)] group-hover:translate-y-0.5"
-                >
-                  ↓
-                </span>
-              </a>
-              <Meta>Concept &amp; démonstration</Meta>
-            </div>
-
-            <p className="font-display text-lg italic text-ink-dim">
-              Building the future of business.
-            </p>
-          </motion.div>
-
-          <motion.div
-            style={{ scale: artScale }}
-            className="hidden w-full md:block"
-          >
-            <ArchStructure
-              progress={progress}
-              mode="open"
-              showLabels
-              className="h-auto w-full max-w-[460px]"
-            />
-          </motion.div>
+    <SceneShell meta={{ ...meta, tone: "ivory", viewports: 1 }} className="apple-hero">
+      <div className="wrap relative w-full pt-32 pb-16 sm:pt-36 sm:pb-24">
+        <div className="mx-auto max-w-4xl space-y-5 text-center">
+          <Kicker className="text-ink-dim">Powamekka / Intelligence Chantier</Kicker>
+          <h1 className="font-display text-hero text-balance text-ink">
+            Moins de risques.<br />Plus de maîtrise.
+          </h1>
+          <p className="mx-auto max-w-2xl text-lg text-balance text-ink-soft sm:text-title">
+            Vos documents, vos échéances et vos décisions de chantier réunis dans un même espace.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a className="apple-button apple-button-solid" href="#contrat">Tester une démonstration <span aria-hidden>→</span></a>
+            <a className="apple-button" href="#possibilites">Explorer les fonctionnalités</a>
+          </div>
+          <Meta>Concept &amp; démonstrations simulées</Meta>
         </div>
-      </Stage>
+        <div className="apple-device mx-auto mt-10 max-w-5xl sm:mt-14">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-ivory sm:px-7">
+            <span className="font-mono text-xs">INTELLIGENCE CHANTIER</span>
+            <span className="text-xs">APERÇU DU PRODUIT</span>
+          </div>
+          <div className="apple-screen" data-tone="ivory">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-title">Vos chantiers.</h2>
+              <Meta>Données fictives</Meta>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {d.stats.map((s) => <div key={s.label} className="apple-stat">
+                <strong className="font-display text-display font-normal">{s.value}</strong>
+                <span className="block text-sm text-ink-soft">{s.label}</span>
+              </div>)}
+            </div>
+            <div className="space-y-2">
+              {d.sites.slice(0,3).map((s) => <div key={s.id} className="apple-preview-row">
+                <div className="min-w-0">
+                  <p className="font-medium">{s.name}</p>
+                  <p className="text-sm text-ink-soft">{s.alert.label}</p>
+                </div>
+                <span aria-hidden className="shrink-0 text-ink-dim">›</span>
+              </div>)}
+            </div>
+            <a href="#cockpit" className="apple-button w-fit">Explorer le tableau de bord <span aria-hidden>→</span></a>
+          </div>
+        </div>
+        <p className="mt-5 text-center text-sm text-ink-dim">Maquette illustrative — le pilote reste à construire et à valider.</p>
+      </div>
     </SceneShell>
   );
 }

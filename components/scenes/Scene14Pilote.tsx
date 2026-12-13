@@ -166,7 +166,9 @@ export function Scene14Pilote({ meta }: SceneProps) {
           </ol>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
-            <Action href={CONTACT.mailto}>Échangeons sur votre projet</Action>
+            <Action href={CONTACT.mailto} className="rounded-full">Échangeons sur votre projet</Action>
+            <a href="/documents/synthese" className="apple-button">Lire la synthèse exécutive →</a>
+            <a href="/documents/chantier-pilote" className="apple-button">Consulter le programme →</a>
             <a
               href={CONTACT.mailto}
               className="inline-block py-3 font-mono text-kicker uppercase tracking-[0.12em] text-ink-dim underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent"

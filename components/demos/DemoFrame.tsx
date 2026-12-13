@@ -48,7 +48,7 @@ export function DemoFrame({
   return (
     <figure
       className={cn(
-        "relative m-0 w-full border border-line bg-surface",
+        "relative m-0 w-full min-w-0 rounded-[24px] border border-line bg-surface shadow-sm",
         "transition-colors duration-300 ease-[var(--ease-cine)]",
         active && "border-line-strong",
         className,
@@ -59,7 +59,7 @@ export function DemoFrame({
       onBlurCapture={release}
       {...(scrollable ? { "data-lenis-prevent": true } : {})}
     >
-      <figcaption className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
+      <figcaption className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
         <Kicker>{title}</Kicker>
         <div className="flex items-center gap-4">
           {hint ? (
@@ -80,7 +80,7 @@ export function DemoFrame({
         </div>
       </figcaption>
 
-      <div className="p-5 sm:p-7">{children}</div>
+      <div className="p-3 sm:p-7">{children}</div>
 
       {disclaimer ? (
         <div className="px-5 pb-5 sm:px-7 sm:pb-6">
